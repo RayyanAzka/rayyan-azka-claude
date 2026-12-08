@@ -18,5 +18,7 @@ Interviewer dan rekruter sebagai pembaca; repo GitHub, GitHub Actions, GitHub Pa
 - Nyaman dibaca di HP.
 
 ## Open questions
-- Proyek pribadi mana yang ditampilkan (2 sampai 3)?
-- Bahasa situs: Indonesia, Inggris, atau keduanya?
+- Proyek pribadi mana yang ditampilkan (2 sampai 3)? Terjawab 8 Des: Inventaris anti jebol (sedang dibangun) dan situs ini sendiri.
+- Bahasa situs: Indonesia, Inggris, atau keduanya? Terjawab 8 Des: keduanya, Indonesia di `/` dan Inggris di `/en/`; teks Inggris boleh menyusul setelah 10 Des.
+
+Keputusan lain dicatat di [spec.md](../spec.md).
