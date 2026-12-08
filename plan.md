@@ -36,7 +36,7 @@ Sumber: [spec.md](spec.md). Status: disetujui 8 Des 2026. Kalau implementasi men
 ## Risiko
 - **Ganti nama repo**: GitHub mengalihkan URL lama untuk git, tapi akses sesi Claude Code bisa terikat ke nama lama dan perlu ditambahkan ulang. Nama `RayyanAzka.github.io` mungkin sudah dipakai. Lakukan P1 sebelum langkah 1.
 - **Link artefak 404**: link PR hanya ada setelah PR dibuat, dan file bisa berpindah. Link PR ditambahkan di langkah 7 setelah PR A dan B ada; langkah 8 memeriksa semua link.
-- **Branch**: CLAUDE.md meminta satu branch per issue, tapi sesi Claude saat ini hanya boleh push ke branch `claude/...` yang ditentukan. Branch lain butuh izin eksplisit, atau semua issue dikerjakan berurutan di satu branch dengan satu PR per issue.
+- **Branch**: diputuskan 8 Des, satu branch per issue dengan nama `claude/issue-<N>-<slug>` (contoh: `claude/issue-1-fondasi-deploy`), dibuat dari `main` terbaru. Rayyan sudah mengizinkan Claude membuat dan push branch ini.
 - **Email publik**: mailto bisa diambil bot spam. Ini keputusan Rayyan; alamat diisi Rayyan sendiri.
 - **Fakta Astro**: versi, opsi i18n, dan lokasi config content collections dicek di docs saat scaffold, bukan dari ingatan.
 - **Tenggat 2 hari**: lihat urutan pengorbanan di jadwal. Dwibahasa dan tema menambah kerja di langkah 3-4.
