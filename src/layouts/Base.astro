@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+import ThemeToggle from "../components/ThemeToggle.astro";
+
+interface NavItem {
+  path: string; // relatif terhadap base, mis. "" atau "how-i-built-this/"
+  label: string;
+}
+interface Props {
+  lang: string;
+  title: string;
+  description?: string;
+  nav: NavItem[];
+  navLabel: string;
+  themeLabel: string;
+  footerLabel: string;
+}
+
+const { lang, title, description, nav, navLabel, themeLabel, footerLabel } = Astro.props;
+const repoUrl = "https://github.com/RayyanAzka/rayyan-azka-claude";
+const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const href = (path: string) => `${base}/${path}`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Satu-satunya skrip klien. Di <head> sebelum stylesheet agar tema benar sejak render pertama.
+      (function () {
+        var d = document.documentElement, k = "theme";
+        function sys() { return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+        function saved() { try { var v = localStorage.getItem(k); return v === "dark" || v === "light" ? v : null; } catch (e) { return null; } }
+        d.classList.add("js");
+        d.setAttribute("data-theme", saved() || sys());
+        document.addEventListener("click", function (e) {
+          if (!e.target.closest || !e.target.closest("[data-theme-toggle]")) return;
+          var next = d.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          d.setAttribute("data-theme", next);
+          try { localStorage.setItem(k, next); } catch (err) {}
+        });
+      })();
+    </script>
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label={navLabel}>
+        <ul>
+          {nav.map((item) => (
+            <li><a href={href(item.path)}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <ThemeToggle label={themeLabel} />
+    </header>
+    <main class="site-main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <a href={repoUrl}>{footerLabel}</a>
+    </footer>
+  </body>
+</html>

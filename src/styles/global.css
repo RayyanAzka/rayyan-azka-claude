@@ -1,0 +1,170 @@
+/* Mobile-first. Tema: variabel terang di :root, gelap lewat media query
+   (tanpa JS) atau atribut data-theme (diset skrip inline / tombol). */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f3f4f6;
+  --text: #1a1d21;
+  --muted: #4b5563;
+  --link: #1d4ed8;
+  --border: #d1d5db;
+  --focus: #1d4ed8;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151a;
+    --surface: #1c2027;
+    --text: #e8eaed;
+    --muted: #b4bac4;
+    --link: #8ab4ff;
+    --border: #3a414c;
+    --focus: #8ab4ff;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12151a;
+  --surface: #1c2027;
+  --text: #e8eaed;
+  --muted: #b4bac4;
+  --link: #8ab4ff;
+  --border: #3a414c;
+  --focus: #8ab4ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+pre,
+code {
+  font-family: var(--mono);
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+.site-header,
+.site-footer,
+.site-main {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+.site-main {
+  flex: 1;
+  padding-block: 1.5rem;
+}
+
+.site-footer {
+  padding-block: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: var(--link);
+}
+
+.theme-toggle {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Tanpa JS tombol tidak berfungsi, jadi disembunyikan; skrip menambah .js. */
+html:not(.js) .theme-toggle {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .site-header,
+  .site-footer,
+  .site-main {
+    padding-inline: 1.5rem;
+  }
+}
