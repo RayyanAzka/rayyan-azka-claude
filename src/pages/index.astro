@@ -1,16 +1,29 @@
 ---
-// Halaman sementara untuk issue #2. Diganti halaman utama di issue #3.
-import teks from "../content/sementara.json";
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Beranda from "../components/Beranda.astro";
+import ui from "../content/ui/id.json";
+
+const [profilEntry] = await getCollection("profil");
+const proyek = (await getCollection("proyek")).map((e) => e.data);
+const { Content } = await render(profilEntry);
+const profil = profilEntry.data;
 ---
 
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{teks.judul}</title>
-  </head>
-  <body>
-    <h1>{teks.judul}</h1>
-    <p>{teks.pesan}</p>
-  </body>
-</html>
+<Base
+  lang="id"
+  title={profil.nama}
+  nav={[
+    { path: "", label: ui.navHome },
+    { path: "how-i-built-this/", label: ui.navHowIBuiltThis },
+  ]}
+  navLabel={ui.navLabel}
+  themeLabel={ui.themeLabel}
+  footerLabel={ui.footerLabel}
+  pagePath=""
+  langSwitchLabel={ui.langSwitchLabel}
+>
+  <Beranda profil={profil} proyek={proyek} ui={ui}>
+    <Content />
+  </Beranda>
+</Base>

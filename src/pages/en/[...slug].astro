@@ -1,0 +1,44 @@
+---
+// Rute Inggris, dijaga flag showEnglish. Flag false: tidak ada halaman dibangun.
+// Flag true: konten Inggris wajib ada (plan langkah 10), kalau tidak build gagal.
+// Tidak pernah jatuh ke konten Indonesia.
+import { existsSync } from "node:fs";
+import type { GetStaticPaths } from "astro";
+import { showEnglish } from "../../site.config";
+import Base from "../../layouts/Base.astro";
+import Beranda from "../../components/Beranda.astro";
+import ui from "../../content/ui/en.json";
+
+export const getStaticPaths = (() => {
+  if (!showEnglish) return [];
+  if (!existsSync("./src/content/en/profil.md")) {
+    throw new Error(
+      "showEnglish bernilai true tetapi konten Inggris belum ada (src/content/en/ kosong). English content is missing: add it (plan step 10) or set showEnglish to false.",
+    );
+  }
+  // Konten ada tetapi koleksi Inggris belum didaftarkan: gagal, jangan pakai konten ID.
+  throw new Error(
+    "English content collections are not registered yet (plan step 10). Refusing to render Indonesian content under /en/.",
+  );
+}) satisfies GetStaticPaths;
+---
+
+<Base
+  lang="en"
+  title="Rayyan Azka"
+  nav={[
+    { path: "", label: ui.navHome },
+    { path: "how-i-built-this/", label: ui.navHowIBuiltThis },
+  ]}
+  navLabel={ui.navLabel}
+  themeLabel={ui.themeLabel}
+  footerLabel={ui.footerLabel}
+  pagePath=""
+  langSwitchLabel={ui.langSwitchLabel}
+>
+  <Beranda
+    profil={{ nama: "", jabatan: "", github: "", linkedin: "" }}
+    proyek={[]}
+    ui={ui}
+  />
+</Base>

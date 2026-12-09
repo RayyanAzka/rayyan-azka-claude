@@ -4,5 +4,10 @@
   "navLabel": "Navigasi utama",
   "themeLabel": "Ganti tema",
   "footerLabel": "Kode sumber situs ini di GitHub",
-  "langSwitchLabel": "English"
+  "langSwitchLabel": "English",
+  "proyekHeading": "Proyek",
+  "kontakHeading": "Kontak",
+  "statusLabel": "Status",
+  "lihatHalaman": "Baca selengkapnya",
+  "lihatRepo": "Lihat repo"
 }
