@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import LangSwitch from "../components/LangSwitch.astro";
 
 interface NavItem {
   path: string; // relatif terhadap base, mis. "" atau "how-i-built-this/"
@@ -14,9 +15,12 @@ interface Props {
   navLabel: string;
   themeLabel: string;
   footerLabel: string;
+  // Opsional: tombol bahasa tampil hanya kalau ketiganya diberikan dan showEnglish true.
+  pagePath?: string; // path halaman relatif tanpa prefiks bahasa
+  langSwitchLabel?: string;
 }
 
-const { lang, title, description, nav, navLabel, themeLabel, footerLabel } = Astro.props;
+const { lang, title, description, nav, navLabel, themeLabel, footerLabel, pagePath, langSwitchLabel } = Astro.props;
 const repoUrl = "https://github.com/RayyanAzka/rayyan-azka-claude";
 const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
 const href = (path: string) => `${base}/${path}`;
@@ -55,6 +59,9 @@ const href = (path: string) => `${base}/${path}`;
           ))}
         </ul>
       </nav>
+      {pagePath !== undefined && langSwitchLabel && (
+        <LangSwitch locale={lang} path={pagePath} label={langSwitchLabel} />
+      )}
       <ThemeToggle label={themeLabel} />
     </header>
     <main class="site-main">

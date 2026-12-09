@@ -1,0 +1,18 @@
+---
+// Link ke halaman yang sama di bahasa lain. Label dari src/content/ui/*.json.
+// Tidak merender apa pun kalau showEnglish false.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { showEnglish } from "../site.config";
+
+interface Props {
+  locale: string; // bahasa halaman saat ini: "id" atau "en"
+  path: string; // path halaman relatif, tanpa prefiks bahasa, mis. "" atau "how-i-built-this/"
+  label: string;
+}
+const { locale, path, label } = Astro.props;
+const other = locale === "id" ? "en" : "id";
+---
+
+{showEnglish && (
+  <a class="lang-switch" href={getRelativeLocaleUrl(other, path)} hreflang={other} lang={other}>{label}</a>
+)}
