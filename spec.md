@@ -1,11 +1,11 @@
 # Spec: web portfolio
-Sumber: [intent/portfolio.md](intent/portfolio.md). Status: disetujui 8 Des 2026, diperbarui 9 Des 2026 (nama repo tetap `it-inventory`).
+Sumber: [intent/portfolio.md](intent/portfolio.md). Status: disetujui 8 Des 2026, diperbarui 9 Des 2026 (nama repo menjadi `rayyan-azka-claude`).
 
 ## Tujuan
 Satu situs statis di GitHub Pages yang memperlihatkan proyek Rayyan dan cara Rayyan memakai Claude Code. Pembaca: interviewer dan rekruter. Pembaca harus bisa memeriksa sendiri klaim tentang alur kerja lewat file dan PR asli.
 
 ## Batasan
-- Live di `https://rayyanazka.github.io/it-inventory/` sebelum 10 Des 2026, tanpa biaya. Nama repo tetap `it-inventory` (keputusan 9 Des), jadi situs memakai base path `/it-inventory`. Semua path halaman di dokumen ini relatif terhadap base itu: `/how-i-built-this/` berarti `https://rayyanazka.github.io/it-inventory/how-i-built-this/`.
+- Live di `https://rayyanazka.github.io/rayyan-azka-claude/` sebelum 10 Des 2026, tanpa biaya. Nama repo `rayyan-azka-claude` (diganti 9 Des), jadi situs memakai base path `/rayyan-azka-claude`. Semua path halaman di dokumen ini relatif terhadap base itu: `/how-i-built-this/` berarti `https://rayyanazka.github.io/rayyan-azka-claude/how-i-built-this/`.
 - Astro, keluaran statis, tanpa backend, rahasia, atau skrip pelacak. Dependensi hanya Astro; tambahan lain ditanyakan dulu.
 - JavaScript klien hanya satu skrip inline kecil untuk tema; tanpa skrip eksternal.
 - Dwibahasa: Indonesia (default, `/`) dan Inggris (`/en/`). Istilah teknis tetap dalam bahasa aslinya.
@@ -41,7 +41,7 @@ Blog, deteksi bahasa otomatis, formulir kontak, analitik, CV unduhan, halaman de
 ## Kriteria selesai
 - `npm run build` exit 0.
 - URL live membuka kedua halaman; workflow Pages hijau.
-- Semua link internal dan GitHub di `dist/` merespons 200. Semua link internal memakai awalan `/it-inventory/`.
+- Semua link internal dan GitHub di `dist/` merespons 200. Semua link internal memakai awalan `/rayyan-azka-claude/`.
 - Tidak ada scroll horizontal di 375 px pada semua halaman yang dibangun, di tema terang dan gelap.
 - Tombol tema mengganti tema dan pilihannya bertahan setelah reload.
 - `dist/` tidak memuat `tel:`, tag `<script src=` eksternal, atau placeholder `TODO`.
