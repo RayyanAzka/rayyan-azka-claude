@@ -20,7 +20,7 @@ Satu situs statis di GitHub Pages yang memperlihatkan proyek Rayyan dan cara Ray
 2. Proyek (2 kartu):
    - Inventaris anti jebol: masalah dalam satu kalimat, status "sedang dibangun". Link repo muncul hanya jika repo sudah ada (field opsional di konten).
    - Situs ini: satu kalimat, link ke `/how-i-built-this/` dan ke repo.
-3. Kontak: GitHub, LinkedIn, email (`mailto:`). Nilai diisi Rayyan di file konten.
+3. Kontak: GitHub dan LinkedIn. Nilai ada di file konten.
 
 ## Halaman `/how-i-built-this/`
 1. Alur kerja: intent -> spec -> plan -> issue/branch -> PR "Closes #N" -> deploy otomatis. Tiap langkah berisi satu paragraf dan link ke file atau PR asli di GitHub.
