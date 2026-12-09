@@ -9,7 +9,7 @@ Sumber: [spec.md](spec.md). Status: disetujui 8 Des 2026, diperbarui 9 Des 2026 
 Situs memakai base path `/rayyan-azka-claude`. Semua link internal dibangun dari `import.meta.env.BASE_URL`, tidak di-hardcode.
 
 ### Issue #2 (A): fondasi + deploy (prioritas: situs hidup dulu)
-1. Scaffold Astro minimal. File: `package.json`, `package-lock.json`, `astro.config.mjs` (`site: https://rayyanazka.github.io`, `base: '/rayyan-azka-claude'`), `tsconfig.json`, `src/pages/index.astro` (placeholder), `.gitignore`. Bukti: `npm run build` exit 0, `dist/index.html` ada.
+1. Scaffold Astro minimal. File: `package.json`, `package-lock.json`, `astro.config.mjs` (`site: https://rayyanazka.github.io`, `base: '/rayyan-azka-claude'`), `tsconfig.json`, `src/pages/index.astro` (placeholder), `src/content/sementara.json` (teks placeholder, supaya teks tetap di `src/content/`; dihapus di #3), `.gitignore`. Terpasang: Astro 7.4.14 (butuh Node >= 22.23.4). Bukti: `npm run build` exit 0, `dist/index.html` ada.
 2. Workflow deploy `.github/workflows/deploy.yml`: `withastro/action` + `actions/deploy-pages`, trigger push ke `main` + `workflow_dispatch`. Bukti: setelah merge, run Actions hijau dan `https://rayyanazka.github.io/rayyan-azka-claude/` menampilkan placeholder.
 
 ### Issue #3 (B): halaman utama + tema + struktur bahasa
