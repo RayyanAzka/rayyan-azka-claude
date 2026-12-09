@@ -1,0 +1,10 @@
+---
+// Label dari props (teks halaman hidup di src/content/). Perilaku klik
+// ditangani skrip inline tunggal di Base.astro lewat atribut data-theme-toggle.
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle>{label}</button>
