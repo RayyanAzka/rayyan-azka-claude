@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import ui from "../content/ui/id.json";
+
+const [entry] = await getCollection("howIBuiltThis");
+const { Content } = await render(entry);
+const { judul, deskripsi } = entry.data;
+---
+
+<Base
+  lang="id"
+  title={judul}
+  description={deskripsi}
+  nav={[
+    { path: "", label: ui.navHome },
+    { path: "how-i-built-this/", label: ui.navHowIBuiltThis },
+  ]}
+  navLabel={ui.navLabel}
+  themeLabel={ui.themeLabel}
+  footerLabel={ui.footerLabel}
+  pagePath="how-i-built-this/"
+  langSwitchLabel={ui.langSwitchLabel}
+>
+  <article class="prosa">
+    <h1>{judul}</h1>
+    <Content />
+  </article>
+</Base>
