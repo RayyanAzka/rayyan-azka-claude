@@ -24,4 +24,12 @@ const proyek = defineCollection({
   }),
 });
 
-export const collections = { profil, proyek };
+const howIBuiltThis = defineCollection({
+  loader: glob({ pattern: "how-i-built-this.md", base: "./src/content/id" }),
+  schema: z.object({
+    judul: z.string(),
+    deskripsi: z.string(),
+  }),
+});
+
+export const collections = { profil, proyek, howIBuiltThis };

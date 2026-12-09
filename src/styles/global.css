@@ -214,6 +214,43 @@ html:not(.js) .theme-toggle {
   gap: 0.25rem 1rem;
 }
 
+
+/* Teks panjang (how-i-built-this). */
+.prosa {
+  overflow-wrap: anywhere;
+}
+
+.prosa h1 {
+  margin-top: 0;
+}
+
+.prosa h2 {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.prosa p,
+.prosa ul {
+  margin-block: 0.75rem;
+}
+
+.prosa ul {
+  padding-left: 1.25rem;
+}
+
+.prosa li {
+  margin-block: 0.5rem;
+}
+
+.prosa code {
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.25rem;
+  background: var(--surface);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 40rem) {
   .site-header,
   .site-footer,
