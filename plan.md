@@ -24,7 +24,7 @@ Situs memakai base path `/rayyan-azka-claude`. Semua link internal dibangun dari
 9. Setelah merge: buka URL live di HP. Bukti: halaman ID tampil, tombol tema berfungsi, workflow hijau.
 
 ### Issue #5 (D): teks Inggris (boleh setelah 10 Des)
-10. Terjemahan `src/content/en/` (profil, dua proyek, how-i-built-this) dan `src/content/ui/en.json` lengkap, lalu `showEnglish=true`. Bukti: build exit 0; `dist/en/index.html` dan `dist/en/how-i-built-this/index.html` ada; tombol bahasa di tiap halaman membuka pasangannya; cek link dan screenshot langkah 8 diulang untuk `/en/`.
+10. Terjemahan `src/content/en/` (profil, dua proyek, how-i-built-this) dan `src/content/ui/en.json` lengkap, lalu `showEnglish=true`. Bukti: build exit 0; `dist/en/index.html` dan `dist/en/how-i-built-this/index.html` ada; tombol bahasa di tiap halaman membuka pasangannya; cek link dan screenshot langkah 8 diulang untuk `/en/`. Dibangun (9 Des): halaman EN lewat rute dinamis `src/pages/en/[...slug].astro` (dua path: `/en/` dan `/en/how-i-built-this/`, `[]` bila `showEnglish` false), koleksi `profilEn`, `proyekEn`, `howIBuiltThisEn` memakai skema yang sama dengan koleksi ID (satu const per skema), `showEnglish=true`.
 
 ## Urutan dan jadwal
 - 9 Des: P1, merge PR spec+plan (#1), langkah 1-2 (situs placeholder live), mulai langkah 3-6.
