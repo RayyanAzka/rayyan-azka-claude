@@ -1,0 +1,62 @@
+---
+// Beranda bersama untuk semua bahasa. Tanpa teks tampilan tetap: semua dari props.
+interface Props {
+  profil: { nama: string; jabatan: string; github: string; linkedin: string };
+  proyek: {
+    judul: string;
+    status: string;
+    urutan: number;
+    ringkasan: string;
+    repo?: string;
+    halaman?: string;
+  }[];
+  ui: {
+    proyekHeading: string;
+    kontakHeading: string;
+    statusLabel: string;
+    lihatHalaman: string;
+    lihatRepo: string;
+  };
+}
+const { profil, proyek, ui } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const href = (path: string) => `${base}/${path}`;
+const urut = [...proyek].sort((a, b) => a.urutan - b.urutan);
+// Nama diri, bukan teks terjemahan.
+const kontak = [
+  { nama: "GitHub", url: profil.github },
+  { nama: "LinkedIn", url: profil.linkedin },
+];
+---
+
+<section class="profil">
+  <h1>{profil.nama}</h1>
+  <p class="jabatan">{profil.jabatan}</p>
+  <slot />
+</section>
+
+<section class="proyek" aria-labelledby="proyek-heading">
+  <h2 id="proyek-heading">{ui.proyekHeading}</h2>
+  <ul class="kartu-daftar">
+    {urut.map((p) => (
+      <li class="kartu">
+        <h3>{p.judul}</h3>
+        <p class="status">{ui.statusLabel}: {p.status}</p>
+        <p>{p.ringkasan}</p>
+        {(p.halaman || p.repo) && (
+          <p class="kartu-link">
+            {p.halaman && <a href={href(p.halaman)}>{ui.lihatHalaman}</a>}
+            {p.repo && <a href={p.repo}>{ui.lihatRepo}</a>}
+          </p>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="kontak" aria-labelledby="kontak-heading">
+  <h2 id="kontak-heading">{ui.kontakHeading}</h2>
+  <ul class="kontak-daftar">
+    {kontak.map((k) => <li><a href={k.url}>{k.nama}</a></li>)}
+  </ul>
+</section>

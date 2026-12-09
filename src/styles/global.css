@@ -161,6 +161,59 @@ html:not(.js) .theme-toggle {
   display: none;
 }
 
+
+.jabatan {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.kartu-daftar,
+.kontak-daftar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kartu-daftar {
+  display: grid;
+  gap: 1rem;
+}
+
+.kartu {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.kartu h3,
+.kartu p {
+  margin-block: 0.25rem;
+}
+
+.kartu .status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.kartu-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.kartu-link a,
+.kontak-daftar a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+.kontak-daftar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
 @media (min-width: 40rem) {
   .site-header,
   .site-footer,
